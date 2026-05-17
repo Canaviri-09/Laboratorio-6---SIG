@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIG-747 | Lab N°5 – Mapa Web</title>
+
+  <!-- ① Estilos de Leaflet: necesarios para que el mapa y sus
+       controles (zoom, capas, popups) se vean correctamente -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
+
+  <!-- Google Fonts: Syne (display) + Source Sans 3 (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- jsPDF: librería para generar PDF en el cliente (ejercicio c) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">SIG-747 · Lab N°5</span>
+      <h1>Mapa Web Interactivo</h1>
+      <p class="subtitle">Haz clic en el mapa para capturar coordenadas</p>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ══════════════ MAPA ══════════════ -->
+    <section class="card mapa-card">
+      <div id="mapa"></div>
+    </section>
+
+    <!-- ══════════════ PANEL LATERAL ══════════════ -->
+    <aside class="panel">
+
+      <!-- Botones de acción (ejercicios b y c) -->
+      <div class="acciones">
+        <!--
+          Botón b): llama a guardarCoordenadas() que envía los
+          datos al servidor back-end vía fetch (POST JSON).
+        -->
+        <button id="btn-guardar" class="btn btn-primary" onclick="guardarCoordenadas()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar en BD
+        </button>
+
+        <!--
+          Botón c): llama a generarPDF() que construye un
+          documento PDF con jsPDF y lo descarga.
+        -->
+        <button id="btn-pdf" class="btn btn-secondary" onclick="generarPDF()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Reporte PDF
+        </button>
+
+        <button class="btn btn-danger" onclick="limpiarMapa()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          Limpiar
+        </button>
+      </div>
+
+      <!-- Toast de estado -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Contador -->
+      <div class="contador">
+        <span id="contador-num">0</span>
+        <span>coordenadas capturadas</span>
+      </div>
+
+      <!--
+        EJERCICIO a): Lista dinámica de coordenadas.
+        Cada vez que el usuario hace clic en el mapa,
+        se agrega un <li> a esta lista con lat/lng.
+      -->
+      <div class="lista-wrapper">
+        <h2 class="lista-titulo">Coordenadas capturadas</h2>
+        <ul id="lista-coords" class="lista-coords">
+          <li class="lista-vacia">Ninguna coordenada aún.<br>Haz clic en el mapa.</li>
+        </ul>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ② Librería JavaScript de Leaflet: permite crear mapas
+       interactivos, agregar capas, marcadores y manejar eventos -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
